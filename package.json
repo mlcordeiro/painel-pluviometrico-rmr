@@ -1,0 +1,12 @@
+{
+  "name": "chuva-recife",
+  "version": "1.0.0",
+  "description": "Painel de chuva e maré para o Recife, com alerta quando chuva forte coincide com maré alta",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
