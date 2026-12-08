@@ -82,12 +82,6 @@ npm test
 
 Os testes cobrem as regras do painel: faixas de chuva, "agora" no fuso do Recife (inclusive perto da meia-noite), marés altas e baixas com horas sem dado, períodos de atenção (inclusive atravessando a meia-noite), junção do histórico com a previsão, média só com meses completos, posição de cada dia no calendário, ranking de recordes e cidade inválida no endereço.
 
-## Publicar no GitHub Pages
-
-1. Envie o projeto para um repositório público no GitHub
-2. Em **Settings → Pages**, escolha **Deploy from a branch**, o ramo `main` e a pasta `/ (root)`
-3. Em um ou dois minutos o painel fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`
-
 ## Limitações
 
 - Os valores são estimativas de modelos meteorológicos para um ponto no centro de cada cidade, não medições de estações. A chuva varia muito de um bairro para outro, e os modelos costumam subestimar chuvas muito fortes e localizadas, o que afeta também os recordes.
