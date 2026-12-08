@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chuva no Recife: previsão de chuva e maré</title>
+  <meta name="description" content="Previsão de chuva e maré para o Recife, com aviso quando chuva forte coincide com maré alta. Dados da Open-Meteo.">
+  <meta name="theme-color" content="#eef3f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1821" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o painel</a>
+
+  <header class="topo">
+    <div class="topo-titulo">
+      <h1 id="titulo">Chuva no Recife</h1>
+      <p class="topo-texto">Previsão de chuva e maré, com aviso quando chuva forte coincide com maré alta, que é quando a água demora mais a escoar.</p>
+    </div>
+    <div class="topo-acoes">
+      <label class="filtro" for="cidade">
+        <span>Cidade</span>
+        <select id="cidade"></select>
+      </label>
+      <p class="atualizado" id="atualizado" aria-live="polite">Buscando dados…</p>
+      <button type="button" class="botao" id="btn-atualizar">Atualizar</button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Aviso geral: falha de conexão, dados antigos ou dados de exemplo -->
+    <div class="faixa" id="faixa" role="status" hidden></div>
+
+    <!-- Hoje -->
+    <section class="hoje carregando" id="secao-hoje" aria-labelledby="h-hoje">
+      <div class="pluviometro" id="pluviometro" aria-hidden="true"></div>
+      <div class="hoje-texto">
+        <h2 id="h-hoje">Hoje</h2>
+        <p class="hoje-valor" id="hoje-valor">—</p>
+        <p class="hoje-faixa" id="hoje-faixa">Carregando a previsão…</p>
+        <dl class="hoje-detalhes" id="hoje-detalhes"></dl>
+      </div>
+      <div class="alerta" id="alerta" hidden></div>
+    </section>
+
+    <!-- Próximas 48 horas -->
+    <section class="cartao carregando" id="secao-48h" aria-labelledby="h-48h">
+      <div class="cartao-cabecalho">
+        <h2 id="h-48h">Próximas 48 horas</h2>
+        <p class="cartao-sub">Chuva por hora e altura do mar. As faixas marcadas são horas de chuva forte (5 mm ou mais) até 2 horas de uma maré alta. A maré é a do porto do Recife, quase igual em toda a costa da região.</p>
+      </div>
+      <div class="grafico-par">
+        <p class="grafico-rotulo">Chuva por hora (mm)</p>
+        <div class="grafico grafico-chuva-h"><canvas id="g-chuva-48h" role="img" aria-label="Gráfico de colunas da chuva prevista por hora nas próximas 48 horas"></canvas></div>
+        <p class="grafico-rotulo">Altura do mar em relação ao nível médio (m)</p>
+        <div class="grafico grafico-mare"><canvas id="g-mare-48h" role="img" aria-label="Gráfico de linha da altura do mar nas próximas 48 horas"></canvas></div>
+        <p class="sem-dado" id="mare-indisponivel" hidden>A previsão de maré não está disponível agora. A chuva continua sendo mostrada.</p>
+      </div>
+      <details class="tabela"><summary>Ver como tabela</summary><div id="t-48h"></div></details>
+    </section>
+
+    <div class="duas-colunas">
+      <!-- Próximos 7 dias -->
+      <section class="cartao carregando" id="secao-7d" aria-labelledby="h-7d">
+        <div class="cartao-cabecalho">
+          <h2 id="h-7d">Próximos 7 dias</h2>
+          <p class="cartao-sub">Chuva prevista por dia. As linhas marcam o começo das faixas forte e muito forte.</p>
+        </div>
+        <div class="grafico grafico-medio"><canvas id="g-7d" role="img" aria-label="Gráfico de colunas da chuva prevista para os próximos 7 dias"></canvas></div>
+        <details class="tabela"><summary>Ver como tabela</summary><div id="t-7d"></div></details>
+      </section>
+
+      <!-- Últimos 30 dias -->
+      <section class="cartao carregando" id="secao-30d" aria-labelledby="h-30d">
+        <div class="cartao-cabecalho">
+          <h2 id="h-30d">Últimos 30 dias</h2>
+          <p class="cartao-sub">Chuva estimada pelo modelo para cada dia.</p>
+        </div>
+        <dl class="numeros" id="numeros-30d"></dl>
+        <div class="grafico grafico-medio"><canvas id="g-30d" role="img" aria-label="Gráfico de colunas da chuva nos últimos 30 dias"></canvas></div>
+        <details class="tabela"><summary>Ver como tabela</summary><div id="t-30d"></div></details>
+      </section>
+    </div>
+
+    <!-- Ano contra a média -->
+    <section class="cartao carregando" id="secao-ano" aria-labelledby="h-ano">
+      <div class="cartao-cabecalho">
+        <h2 id="h-ano">Este ano, mês a mês</h2>
+        <p class="cartao-sub" id="ano-sub">Chuva de cada mês comparada à média dos 10 anos anteriores.</p>
+      </div>
+      <ul class="legenda" aria-hidden="true">
+        <li><span class="chave chave-barra"></span><span id="leg-ano">Este ano</span></li>
+        <li><span class="chave chave-media"></span>Média dos 10 anos anteriores</li>
+      </ul>
+      <div class="grafico grafico-alto"><canvas id="g-ano" role="img" aria-label="Gráfico de colunas da chuva de cada mês deste ano, com a média dos 10 anos anteriores"></canvas></div>
+      <p class="sem-dado" id="ano-indisponivel" hidden>O histórico não está disponível agora. Tente atualizar em alguns minutos.</p>
+      <details class="tabela"><summary>Ver como tabela</summary><div id="t-ano"></div></details>
+    </section>
+
+    <!-- Calendário do ano -->
+    <section class="cartao carregando" id="secao-calendario" aria-labelledby="h-cal">
+      <div class="cartao-cabecalho">
+        <h2 id="h-cal">Cada dia do ano</h2>
+        <p class="cartao-sub" id="cal-sub">Um quadrado por dia. Quanto mais choveu, mais forte a cor. Passe o mouse, toque ou use as setas do teclado para ver cada dia.</p>
+      </div>
+      <ul class="legenda legenda-escala" id="cal-legenda" aria-hidden="true"></ul>
+      <div class="calendario-rolagem">
+        <div class="calendario" id="calendario" tabindex="0" role="application" aria-roledescription="calendário de chuva" aria-describedby="cal-leitura"></div>
+      </div>
+      <p class="cal-leitura" id="cal-leitura" aria-live="polite"></p>
+      <p class="sem-dado" id="cal-indisponivel" hidden>O histórico não está disponível agora. Tente atualizar em alguns minutos.</p>
+    </section>
+
+    <!-- Recordes -->
+    <section class="cartao carregando" id="secao-recordes" aria-labelledby="h-rec">
+      <div class="cartao-cabecalho">
+        <h2 id="h-rec">Recordes</h2>
+        <p class="cartao-sub" id="rec-sub">Os dias e meses mais chuvosos dos últimos anos, para comparar com a chuva de agora.</p>
+      </div>
+      <p class="rec-destaque" id="rec-destaque"></p>
+      <div class="recordes">
+        <div>
+          <h3 id="h-top">Os 10 dias mais chuvosos</h3>
+          <ul class="legenda" aria-hidden="true">
+            <li><span class="chave chave-barra"></span><span id="leg-rec-ano">Este ano</span></li>
+            <li><span class="chave chave-cinza"></span>Anos anteriores</li>
+          </ul>
+          <ol class="ranking" id="ranking" aria-labelledby="h-top"></ol>
+        </div>
+        <div>
+          <h3 id="h-meses">Mês mais chuvoso de cada ano</h3>
+          <div class="tabela-fixa" id="meses-recorde"></div>
+        </div>
+      </div>
+      <p class="sem-dado" id="rec-indisponivel" hidden>O histórico não está disponível agora. Tente atualizar em alguns minutos.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Este painel não substitui os alertas oficiais.</strong> Em caso de chuva forte, acompanhe a <a href="https://www.apac.pe.gov.br/">APAC</a> e, em emergência, ligue para a Defesa Civil no 199.</p>
+    <p>Os valores são estimativas de modelos meteorológicos para um ponto no centro da cidade escolhida, não medições de estações. Modelos costumam subestimar chuvas muito fortes e localizadas. A altura do mar inclui a maré e não serve para navegação.</p>
+    <p>Dados: <a href="https://open-meteo.com/">Open-Meteo</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. As faixas de chuva e o critério das janelas de atenção são deste painel.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

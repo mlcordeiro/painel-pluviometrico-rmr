@@ -1,0 +1,304 @@
+/* ---------- Fonte (hospedada no projeto) ----------
+   Atkinson Hyperlegible Next: desenhada para leitura fácil, boa para informação de utilidade pública */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light;
+  --fundo: #eef3f6;
+  --cartao: #ffffff;
+  --tinta: #0f2230;
+  --tinta-2: #4b5d69;
+  --linha: #d6dfe5;
+  --grade: #e6ecf0;
+  --chuva: #2563c9;       /* série de chuva */
+  --chuva-agua: #cfe0fb;  /* água no pluviômetro, fundo */
+  --mare: #008f7e;        /* série de maré */
+  --media: #a3afb7;       /* média: cor de fundo, sem competir com o ano atual */
+  --janela: rgba(214, 150, 0, 0.16);
+  --atencao-fundo: #fff2d1;
+  --atencao-tinta: #6b4100;
+  --atencao-marca: #c98a00;
+  --ok-fundo: #e2f3ee;
+  --ok-tinta: #0b4d40;
+  --erro-fundo: #fde6e1;
+  --erro-tinta: #7c1f0e;
+  --foco: #0f2230;
+  /* escala do calendário: uma cor, do claro (pouca chuva) ao escuro (muita); validada */
+  --nivel-0: #e6ecf0;
+  --nivel-1: #93b6f0;
+  --nivel-2: #5f8fe3;
+  --nivel-3: #3467c9;
+  --nivel-4: #1b408c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fundo: #0c1821;
+    --cartao: #14222d;
+    --tinta: #e8eff3;
+    --tinta-2: #9fb1bd;
+    --linha: #2a3b47;
+    --grade: #22323d;
+    --chuva: #6b9cf2;
+    --chuva-agua: #1d3554;
+    --mare: #1aa594;
+    --media: #5d6e79;
+    --janela: rgba(240, 178, 40, 0.18);
+    --atencao-fundo: #3a2c0c;
+    --atencao-tinta: #ffdf9e;
+    --atencao-marca: #f0b228;
+    --ok-fundo: #10322b;
+    --ok-tinta: #a9e8d8;
+    --erro-fundo: #3d1a14;
+    --erro-tinta: #ffc2b5;
+    --foco: #e8eff3;
+    /* no escuro, mais chuva é mais claro: contraste cresce com o valor */
+    --nivel-0: #22323d;
+    --nivel-1: #2f5793;
+    --nivel-2: #4677c4;
+    --nivel-3: #6d9cec;
+    --nivel-4: #b0cdfb;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+.pular { position: absolute; left: 1rem; top: -4rem; padding: 0.6rem 1rem; background: var(--cartao); border-radius: 8px; z-index: 10; }
+.pular:focus { top: 1rem; }
+
+/* ---------- Topo ---------- */
+.topo, main, .rodape { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 2.5rem 0 1.75rem;
+}
+.topo h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.topo-texto { max-width: 38rem; margin-top: 0.5rem; color: var(--tinta-2); }
+.topo-acoes { display: flex; align-items: center; gap: 0.9rem; }
+.atualizado { font-size: 0.9rem; color: var(--tinta-2); }
+.filtro { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; }
+.filtro select {
+  min-height: 2.75rem;
+  padding: 0 2.2rem 0 0.8rem;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  background: var(--cartao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234b5d69' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 0.7rem;
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+.filtro select:hover { border-color: var(--tinta-2); }
+
+.botao {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.botao:hover { background: var(--tinta); color: var(--fundo); }
+.botao[disabled] { opacity: 0.5; cursor: progress; }
+
+main { display: grid; gap: 1.25rem; outline: none; }
+
+/* ---------- Faixa de aviso ---------- */
+.faixa { padding: 0.85rem 1.1rem; border-radius: 12px; background: var(--erro-fundo); color: var(--erro-tinta); }
+.faixa.exemplo { background: var(--atencao-fundo); color: var(--atencao-tinta); }
+.faixa .botao { margin-left: 0.75rem; border-color: currentColor; min-height: 2.25rem; }
+.faixa .botao:hover { background: currentColor; }
+.faixa .botao:hover span { color: var(--fundo); }
+
+/* ---------- Hoje ---------- */
+.hoje {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 20px;
+  background: var(--cartao);
+}
+.hoje h2 { font-size: 1.1rem; font-weight: 700; color: var(--tinta-2); }
+.hoje-valor { font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.hoje-valor small { font-size: 0.4em; font-weight: 700; letter-spacing: 0; margin-left: 0.15em; }
+.hoje-faixa { margin-top: 0.4rem; font-size: 1.25rem; font-weight: 700; }
+
+.hoje-detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--linha);
+}
+.hoje-detalhes dt { font-size: 0.875rem; color: var(--tinta-2); }
+.hoje-detalhes dd { font-weight: 700; }
+
+/* O pluviômetro: um tubo com escala que enche até a chuva prevista para hoje */
+.pluviometro svg { display: block; width: 9.5rem; height: auto; overflow: visible; }
+.pluviometro .tubo { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.pluviometro .agua-fundo { fill: var(--fundo); }
+.pluviometro .agua { fill: var(--chuva); transform-box: fill-box; transform-origin: bottom; animation: encher 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.15s; }
+.pluviometro .agua-onda { fill: var(--chuva); }
+.pluviometro .marca { stroke: var(--tinta-2); stroke-width: 1; }
+.pluviometro .marca-texto { fill: var(--tinta-2); font-size: 11px; font-family: inherit; }
+.pluviometro .marca-faixa { stroke: var(--tinta); stroke-width: 2; }
+.pluviometro .marca-faixa-texto { fill: var(--tinta); font-size: 11px; font-weight: 700; font-family: inherit; }
+.pluviometro .transborda { fill: var(--tinta); font-size: 11px; font-weight: 700; font-family: inherit; }
+@keyframes encher { from { transform: scaleY(0); } }
+
+/* Alerta: estado com ícone e texto, nunca só cor */
+.alerta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.85rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: var(--ok-fundo);
+  color: var(--ok-tinta);
+}
+.alerta.neutro { background: var(--fundo); color: var(--tinta); }
+.alerta.atencao { background: var(--atencao-fundo); color: var(--atencao-tinta); border-left: 6px solid var(--atencao-marca); }
+.alerta svg { grid-row: 1 / span 3; width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; }
+.alerta strong { font-size: 1.05rem; }
+.alerta ul { display: grid; gap: 0.2rem; margin-top: 0.3rem; }
+.alerta li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.55rem; border-radius: 2px; background: var(--atencao-marca); vertical-align: 0.1em; }
+
+/* ---------- Cartões e gráficos ---------- */
+.cartao { padding: 1.5rem clamp(1.1rem, 2.5vw, 1.75rem); border-radius: 20px; background: var(--cartao); min-width: 0; }
+.cartao-cabecalho { margin-bottom: 1rem; }
+.cartao h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+.cartao-sub { max-width: 40rem; margin-top: 0.25rem; font-size: 0.925rem; color: var(--tinta-2); }
+
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.grafico { position: relative; width: 100%; }
+.grafico-chuva-h { height: 190px; }
+.grafico-mare { height: 140px; }
+.grafico-medio { height: 230px; }
+.grafico-alto { height: 280px; }
+.grafico-par { margin: 0; }
+.grafico-rotulo { margin: 0.4rem 0 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--tinta-2); }
+
+/* Enquanto busca de novo, mantém o desenho anterior mais claro, sem pular */
+.carregando .grafico, .carregando .hoje-texto, .carregando .numeros { opacity: 0.45; transition: opacity 0.2s; }
+
+.sem-dado { padding: 1rem; border: 1px solid var(--linha); border-radius: 12px; color: var(--tinta-2); }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--tinta-2); }
+.legenda li { display: flex; align-items: center; gap: 0.45rem; }
+.chave { display: inline-block; }
+.chave-barra { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--chuva); }
+.chave-cinza { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--media); }
+.chave-media { width: 1.1rem; height: 3px; border-radius: 2px; background: var(--tinta-2); }
+
+/* Números do período */
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.1rem; }
+.numeros dt { font-size: 0.85rem; color: var(--tinta-2); }
+.numeros dd { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.numeros dd small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--tinta-2); letter-spacing: 0; }
+
+/* Tabela: o mesmo conteúdo do gráfico, para leitor de tela e para quem prefere números */
+.tabela { margin-top: 0.9rem; font-size: 0.925rem; }
+.tabela summary { width: fit-content; padding: 0.25rem 0; font-weight: 700; cursor: pointer; }
+.tabela > div { max-height: 22rem; overflow: auto; margin-top: 0.5rem; }
+.tabela table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela th, .tabela td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--grade); text-align: left; }
+.tabela td.num, .tabela th.num { text-align: right; }
+.tabela thead th { position: sticky; top: 0; background: var(--cartao); color: var(--tinta-2); font-weight: 700; }
+
+/* ---------- Calendário ---------- */
+.legenda-escala .chave { width: 0.8rem; height: 0.8rem; border-radius: 3px; }
+.calendario-rolagem { overflow-x: auto; padding: 4px 2px 6px; }
+.calendario {
+  --celula: clamp(11px, calc((100vw - 10rem) / 56), 15px);
+  display: grid;
+  grid-template-rows: 1.2rem repeat(7, var(--celula));
+  grid-auto-columns: var(--celula);
+  gap: 3px;
+  width: max-content;
+  padding: 2px;
+  border-radius: 6px;
+}
+.cal-mes { grid-row: 1; font-size: 0.75rem; color: var(--tinta-2); white-space: nowrap; }
+.cal-dia { border-radius: 3px; background: var(--nivel-0); }
+.cal-dia[data-nivel="fraca"] { background: var(--nivel-1); }
+.cal-dia[data-nivel="moderada"] { background: var(--nivel-2); }
+.cal-dia[data-nivel="forte"] { background: var(--nivel-3); }
+.cal-dia[data-nivel="muito-forte"] { background: var(--nivel-4); }
+.cal-dia.sem-valor { background: transparent; box-shadow: inset 0 0 0 1px var(--linha); }
+.cal-dia.ativo { outline: 2px solid var(--tinta); outline-offset: 1px; }
+.cal-leitura { min-height: 1.5em; margin-top: 0.6rem; font-weight: 700; }
+
+/* ---------- Recordes ---------- */
+.rec-destaque { max-width: 44rem; margin-bottom: 1.25rem; font-size: 1.1rem; }
+.recordes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 2.5rem; }
+.recordes h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 800; }
+.ranking { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.ranking li { display: grid; grid-template-columns: 1.6rem 6.4rem 1fr; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+.ranking .pos { color: var(--tinta-2); font-variant-numeric: tabular-nums; text-align: right; }
+.ranking .barra-linha { display: grid; grid-template-columns: 1fr 4.6rem; align-items: center; gap: 0.5rem; min-width: 0; }
+.ranking .trilho { display: block; min-width: 0; }
+.ranking .barra { display: block; }
+.ranking .barra { height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--media); }
+.ranking .deste-ano .barra { background: var(--chuva); }
+.ranking .valor { font-weight: 700; white-space: nowrap; }
+.tabela-fixa table { width: 100%; border-collapse: collapse; font-size: 0.925rem; font-variant-numeric: tabular-nums; }
+.tabela-fixa th, .tabela-fixa td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--grade); text-align: left; }
+.tabela-fixa th { color: var(--tinta-2); font-weight: 700; }
+.tabela-fixa .num { text-align: right; }
+
+/* ---------- Rodapé ---------- */
+.rodape { display: grid; gap: 0.5rem; padding: 2rem 0 3rem; font-size: 0.9rem; color: var(--tinta-2); }
+.rodape strong { color: var(--tinta); }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 860px) {
+  .duas-colunas, .recordes { grid-template-columns: 1fr; }
+  .topo-acoes { flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .topo { padding-top: 1.75rem; }
+  .topo-acoes { width: 100%; justify-content: space-between; }
+  .hoje { grid-template-columns: 1fr; justify-items: start; }
+  .hoje-texto { width: 100%; }
+  .pluviometro { justify-self: center; }
+  .numeros dd { font-size: 1.3rem; }
+  .grafico-chuva-h { height: 170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pluviometro .agua { animation: none; }
+}
