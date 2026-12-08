@@ -95,12 +95,6 @@ Os testes cobrem as regras do painel: faixas de chuva, "agora" no fuso do Recife
 - A altura do mar vem de um modelo global e serve para ver o horário das marés, não para navegação.
 - As faixas de chuva e o critério de atenção (5 mm por hora, até 2 horas da maré alta) são deste painel. **Não são os alertas oficiais.** Para isso, acompanhe a [APAC](https://www.apac.pe.gov.br/) e a Defesa Civil (199).
 
-## Próximos passos
-
-- [ ] Escolher o bairro dentro do Recife
-- [ ] Notificação no navegador quando surgir um período de atenção
-- [ ] Mostrar os alertas oficiais da APAC ao lado da previsão
-
 ## Créditos
 
 - Dados meteorológicos: [Open-Meteo](https://open-meteo.com/), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
